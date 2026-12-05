@@ -61,7 +61,7 @@ struct LegCalibration {
 };
 
 // Gait config
-constexpr int GAIT_PERIOD_MS = 1000;
+constexpr int GAIT_PERIOD_MS = 2000;
 constexpr int NUM_KEYS = 4;
 
 // TODO: Should I use coord struct in here instead of x and z variables?

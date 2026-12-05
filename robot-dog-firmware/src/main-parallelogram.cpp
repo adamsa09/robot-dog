@@ -29,11 +29,11 @@ const unsigned long homeReadDelay = 5000;
 bool pendingHome;
 bool pendingStand;
 
-const float HOME_THETA2 = 0;
-const float HOME_THETA3 = 130;
+const float HOME_THETA2 = 122;
+const float HOME_THETA3 = 140;
 
-const float STAND_X = 50;
-const float STAND_Z = 200;
+const float STAND_X = 115;
+const float STAND_Z = -135;
 
 float speedFactor = 1.0f;
 
@@ -106,10 +106,10 @@ void interpretController() {
 
 void setup() {
   for (int i = 0; i < NUM_LEGS; i++) {
-    footKeyPoints[i][0] = { 0.00f, 50.0f, 200.0f };
-    footKeyPoints[i][1] = { 0.25f, 50.0f, 155.0f };
-    footKeyPoints[i][2] = { 0.50f, -50.0f, 155.0f };
-    footKeyPoints[i][3] = { 0.75f, -50.0f, 200.0f };
+    footKeyPoints[i][0] = { 0.00f, 115.0f, -135.0f };  // on ground
+    footKeyPoints[i][1] = { 0.25f, 115.0f,  -90.0f };  // lifted
+    footKeyPoints[i][2] = { 0.50f,  0.0f,  -90.0f };  // lifted
+    footKeyPoints[i][3] = { 0.75f,  0.0f, -135.0f };  // on ground
   }
 
   Serial.begin(115200);
@@ -122,7 +122,7 @@ void setup() {
   ps5.attach(interpretController);
   ps5.attachOnConnect(onConnect);
   ps5.attachOnDisconnect(onDisconnect);
-  ps5.begin("14:3A:9A:2A:90:35");
+  ps5.begin("90:B6:85:91:77:42");
 
 
   Serial.println("[i] Ready");
