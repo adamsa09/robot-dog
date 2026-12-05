@@ -25,6 +25,9 @@ constexpr float L8 = 115.718;
 constexpr float L9 = 35;
 constexpr float L10 = 108.55;
 
+constexpr float s3_x = 22.48573;
+constexpr float s3_z = 35.505;
+
 // If +1: servo rotates CCW on input increase; If -1: Servo rotates CW on input increase
 // TODO Add sigma values into jointcalibration.
 constexpr int sigmas2 = 1; 

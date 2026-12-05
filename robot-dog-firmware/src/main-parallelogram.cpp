@@ -79,7 +79,7 @@ void homeAllLegs() {
 void standAllLegs() {
   for (int i = 0; i < NUM_LEGS; i++) {
     float theta2, theta3;
-    IK(STAND_X, STAND_Z, &theta2, &theta3, legCalibrations[i]);
+    IKParallelogram(STAND_X, STAND_Z, s3_x, s3_z, &theta2, &theta3, legCalibrations[i]);
 
     int hipChannel = i * 2;
     int kneeChannel = i * 2 + 1;
@@ -161,7 +161,7 @@ void loop() {
       Coord foot = getFootPositionForPhase(i, legPhase, footKeyPoints);
 
       float theta2, theta3;
-      IKParallelogram(foot.x, foot.z, 35, 22.202, &theta2, &theta3, legCalibrations[i]);
+      IKParallelogram(foot.x, foot.z, s3_x, s3_z, &theta2, &theta3, legCalibrations[i]);
 
       int hipChannel = i * 2;
       int kneeChannel = i * 2 + 1;

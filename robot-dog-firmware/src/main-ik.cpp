@@ -76,7 +76,7 @@ void handleSerial() {
             float x = inputLine.substring(0, commaIdx).toFloat();
             float z = inputLine.substring(commaIdx + 1).toFloat();
 
-            IKParallelogram(x, z, 35, -22.0857, &theta2, &theta3, legCalibrations[1]);
+            IKParallelogram(x, z, s3_x, s3_z, &theta2, &theta3, legCalibrations[1]);
           }
 
           if (isnan(theta2) || isnan(theta3)) {
