@@ -52,7 +52,7 @@ The gait builds pair with one PS5 controller by its Bluetooth MAC address, so pu
 - **Foot path:** each foot follows 4 keyframes, and the firmware interpolates linearly between them.
 - **Inverse kinematics:** closed-form trigonometry turns each foot position into servo angles.
 
-`report.pdf` has the IK and gait math for the v1 leg. Its source is `report.typ`.
+`report-leg-v1.pdf` has the IK and gait math for the v1 leg. Its source is `report-leg-v1.typ`.
 
 ## Layout
 
@@ -60,5 +60,5 @@ The gait builds pair with one PS5 controller by its Bluetooth MAC address, so pu
 robot-dog-firmware/   PlatformIO firmware (src/, lib/, include/config.h)
 pcb/                  KiCad project and STEP export
 assets/               diagrams
-report.pdf            IK and gait math (v1 leg)
+report-leg-v1.pdf     IK and gait math (v1 leg)
 ```
