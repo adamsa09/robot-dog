@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "project": "pcb.kicad_pro",
+  "current": "2026-09-21_1040",
+  "runs": {
+    "2026-09-21_1040": {
+      "source_hashes": {
+        "pcb.kicad_sch": "sha256:664be8da21ab482266e8c7f67a775f953a75a00febaa0dceccc65771d71fcb68",
+        "pcb.kicad_pcb": "sha256:263c76323f72c0edc516efcf53221216020ae72eec2abdd18e43b3193a3f3ed1",
+        "schematic.json": "sha256:912717effa4ba43813629c47e780d374469c47bb0b14db4bf6c764f5da774b86",
+        "pcb.json": "sha256:dd9057b2e583f9768f5d127f5cdf56583790997307640002f0108b13c225b7f1"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json",
+        "cross_analysis": "cross_analysis.json",
+        "thermal": "thermal.json",
+        "emc": "emc.json"
+      },
+      "scripts": {
+        "schematic": "analyze_schematic.py pcb.kicad_sch"
+      },
+      "generated": "2026-09-21T10:40:46-04:00",
+      "pinned": false
+    }
+  }
+}
