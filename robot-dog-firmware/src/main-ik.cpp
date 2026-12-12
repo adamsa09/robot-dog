@@ -1,6 +1,6 @@
 /*
 IK TEST FILE
-TESTS THE FRONT RIGHT LEG ONLY
+TESTS THE FRONT LEFT LEG ONLY
 ACCEPTS COORDINATES IN THE FORMAT "x,z" (WITHOUT QUOTES) OVER SERIAL
 */
 
@@ -71,12 +71,12 @@ void handleSerial() {
         } else {
           float theta2, theta3;
           if (inputLine == "home") {
-            IK(HOME_X, HOME_Z, &theta2, &theta3, legCalibrations[1]);
+            IK(HOME_X, HOME_Z, &theta2, &theta3, legCalibrations[LEG_FL]);
           } else {
             float x = inputLine.substring(0, commaIdx).toFloat();
             float z = inputLine.substring(commaIdx + 1).toFloat();
 
-            IKParallelogram(x, z, s3_x, s3_z, &theta2, &theta3, legCalibrations[1]);
+            IKParallelogram(x, z, s3_x, s3_z, &theta2, &theta3, legCalibrations[LEG_FL]);
           }
 
           if (isnan(theta2) || isnan(theta3)) {
@@ -85,14 +85,17 @@ void handleSerial() {
             float hipServo = theta2;
             float kneeServo = theta3;
 
-            ensureAttached(1);
-            ensureAttached(2);
+            const uint8_t hipChannel = LEG_FL * 2;      // 0
+            const uint8_t kneeChannel = LEG_FL * 2 + 1; // 1
+
+            ensureAttached(hipChannel);
+            ensureAttached(kneeChannel);
 
             int hipTargetApi = physToApi((int)hipServo);
             int kneeTargetApi = physToApi((int)kneeServo);
 
-            servos[1]->setEaseTo(hipTargetApi);
-            servos[2]->setEaseTo(kneeTargetApi);
+            servos[hipChannel]->setEaseTo(hipTargetApi);
+            servos[kneeChannel]->setEaseTo(kneeTargetApi);
 
             setEaseToForAllServosSynchronizeAndStartInterrupt();
 
