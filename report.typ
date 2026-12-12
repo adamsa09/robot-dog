@@ -21,7 +21,7 @@ $L_23 = sqrt(x^2 + z^2)$ #h(1fr) Pythagorean theorem
 #v(0.5mm)
 
 2. $theta_23$
-$theta_23 = cos^(-1)(frac(L_2^2 + L_3^2 - L_23^2, 2 times L_1 times L_3))$ #h(1fr) Law of cosines
+$theta_23 = cos^(-1)(frac(L_2^2 + L_3^2 - L_23^2, 2 times L_2 times L_3))$ #h(1fr) Law of cosines
 
 #v(0.5mm)
 
