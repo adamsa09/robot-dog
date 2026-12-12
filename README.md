@@ -1,3 +1,64 @@
-# Servo-driven Quadruped Robot
-Adam Sarhan &  Lucas Dauth
+# Robot dog
 
+A 3D-printed quadruped with 12 servos, 3 per leg, by Adam Sarhan and Lucas Dauth.
+
+## Status
+
+- The first leg is mounted on the body and calibrated.
+- PCB is fabricated & functional
+- Firmware drives the hip and knee of each leg. Next: Add the abductor/adductor joint to the IK and calibrating the other three legs. Once that is complete, full assembly can begin.
+
+## Mechanical design
+
+The robot is modelled in Onshape and 3D printed. They have gone through two designs:
+
+- **v1, belt drive:** a timing belt carried the knee servo's motion down to the knee, so each servo angle mapped straight onto a joint angle.
+- **v2, double parallelogram:** both leg servos sit at the top of the leg, and a double-parallelogram linkage drives the knee. The IK for this leg is in `robot-dog-firmware/lib/IK/IK.cpp`.
+
+The electronics plate is modelled around the STEP export of the KiCad board, so the PCB's screw holes and the servo driver line up with the frame.
+
+## Electronics
+
+- **Controller:** an ESP32 (NodeMCU-32S) runs the firmware.
+- **Servo driver:** a PCA9685 board sends the PWM signals and talks to the ESP32 over I2C (SDA on GPIO21, SCL on GPIO22). Its logic runs on 3.3 V.
+- **Power:** 12 V comes in and goes to two buck converters. The 20 A one feeds the 6.8 V servo rail, a copper pour on the PCB sized for 20 A. The small one gives the ESP32 its 5 V.
+
+The KiCad project and its STEP export are in `pcb/`.
+
+## Firmware
+
+The firmware is a PlatformIO project in `robot-dog-firmware/`. Each environment builds one entry point:
+
+| Environment | What it does |
+|---|---|
+| `16ch-servo` | Moves any of the 16 channels to an angle you type over serial (`<channel>,<angle>`), for testing servos. |
+| `ik` | Moves the front right foot to an `x,z` point you type over serial, for calibration. |
+| `directdrive` | Walking gait for the v1 leg. |
+| `parallelogram` | Walking gait for the v2 leg. |
+
+To flash the v2 gait:
+
+```sh
+cd robot-dog-firmware
+pio run -e parallelogram -t upload
+```
+
+The gait builds pair with one PS5 controller by its Bluetooth MAC address, so put your controller's address in `ps5.begin()` first.
+
+### How it walks
+
+- **Controls:** the left stick sets walking speed, and Triangle switches between the home pose and standing.
+- **Gait:** a trot. Diagonal legs move together, half a cycle apart from the other pair, and one cycle takes 2 s at normal speed.
+- **Foot path:** each foot follows 4 keyframes, and the firmware interpolates linearly between them.
+- **Inverse kinematics:** closed-form trigonometry turns each foot position into servo angles.
+
+`report.pdf` has the IK and gait math for the v1 leg. Its source is `report.typ`.
+
+## Layout
+
+```
+robot-dog-firmware/   PlatformIO firmware (src/, lib/, include/config.h)
+pcb/                  KiCad project and STEP export
+assets/               diagrams
+report.pdf            IK and gait math (v1 leg)
+```
