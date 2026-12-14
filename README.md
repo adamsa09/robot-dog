@@ -13,7 +13,7 @@ A 3D-printed quadruped with 12 servos, 3 per leg, by Adam Sarhan and Lucas Dauth
 The robot is modelled in Onshape and 3D printed. They have gone through two designs:
 
 - **v1, belt drive:** a timing belt carried the knee servo's motion down to the knee, so each servo angle mapped straight onto a joint angle.
-- **v2, double parallelogram:** both leg servos sit at the top of the leg, and a double-parallelogram linkage drives the knee. The IK for this leg is in `robot-dog-firmware/lib/IK/IK.cpp`.
+- **v2, double parallelogram:** both leg servos sit at the top of the leg, and a double-parallelogram linkage drives the knee. The IK for this leg is in `robot-dog-firmware/lib/IK/IK.cpp`, and its math is in [`report-leg-v2.pdf`](report-leg-v2.pdf).
 
 The electronics plate is modelled around the STEP export of the KiCad board, so the PCB's screw holes and the servo driver line up with the frame.
 
@@ -52,7 +52,9 @@ The gait builds pair with one PS5 controller by its Bluetooth MAC address, so pu
 - **Foot path:** each foot follows 4 keyframes, and the firmware interpolates linearly between them.
 - **Inverse kinematics:** closed-form trigonometry turns each foot position into servo angles.
 
-`report-leg-v1.pdf` has the IK and gait math for the v1 leg. Its source is `report-leg-v1.typ`.
+[`report-leg-v2.pdf`](report-leg-v2.pdf) has the IK and gait math for the v2 leg. Its source is `report-leg-v2.typ`.
+
+[`report-leg-v1.pdf`](report-leg-v1.pdf) has the IK and gait math for the v1 leg. Its source is `report-leg-v1.typ`.
 
 ## Layout
 
@@ -61,4 +63,5 @@ robot-dog-firmware/   PlatformIO firmware (src/, lib/, include/config.h)
 pcb/                  KiCad project and STEP export
 assets/               diagrams
 report-leg-v1.pdf     IK and gait math (v1 leg)
+report-leg-v2.pdf     IK and gait math (v2 leg)
 ```
