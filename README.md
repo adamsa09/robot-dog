@@ -1,5 +1,7 @@
 # Robot dog
 
+![CAD render of the robot dog](assets/robot-dog-cad.png)
+
 A 3D-printed quadruped with 12 servos, 3 per leg, by Adam Sarhan and Lucas Dauth.
 
 ## Status
