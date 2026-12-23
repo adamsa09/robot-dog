@@ -21,6 +21,10 @@ The electronics plate is modelled around the STEP export of the KiCad board, so 
 
 ## Electronics
 
+![Render of the wiring from the battery through both buck converters to the PCB](assets/wiring-render.png)
+
+*Render of the planned wiring. The battery, plug and fuse holder are generic models, and the ESP32 and servos aren't shown.*
+
 - **Controller:** an ESP32 (NodeMCU-32S) runs the firmware.
 - **Servo driver:** a PCA9685 board sends the PWM signals and talks to the ESP32 over I2C (SDA on GPIO21, SCL on GPIO22). Its logic runs on 3.3 V.
 - **Power:** 12 V comes in and goes to two buck converters. The 20 A one feeds the 6.8 V servo rail, a copper pour on the PCB sized for 20 A. The small one gives the ESP32 its 5 V.
@@ -63,7 +67,7 @@ The gait builds pair with one PS5 controller by its Bluetooth MAC address, so pu
 ```
 robot-dog-firmware/   PlatformIO firmware (src/, lib/, include/config.h)
 pcb/                  KiCad project and STEP export
-assets/               diagrams
+assets/               renders and diagrams
 report-leg-v1.pdf     IK and gait math (v1 leg)
 report-leg-v2.pdf     IK and gait math (v2 leg)
 ```
