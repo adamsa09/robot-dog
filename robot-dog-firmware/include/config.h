@@ -28,6 +28,21 @@ constexpr float L10 = 108.55;
 constexpr float s3_x = 22.48573;
 constexpr float s3_z = 35.505;
 
+// Geometry constants -- Ab/ad (sideways) joint, measured in Onshape (MASTER ASSEMBLY)
+// Position of the ab/ad axis (carbon fiber rod center), from the bottom servo's shaft.
+// y is sideways, + = away from the body. Measured to the middle of the foot.
+constexpr float s1_y = -20.5;
+constexpr float s1_z = 105.0;
+
+// Timing belt pulley tooth counts (40:40, so the leg turns 1 deg per servo deg)
+constexpr float T_servo = 40;  // pulley on the servo
+constexpr float T_leg   = 40;  // pulley on the leg
+
+// Ab/ad travel limits, degrees from leg straight down. In CAD the leg starts
+// hitting the hip servo plate/pulley between 20 and 25 deg inward.
+constexpr float abad_max_in  = 20;
+constexpr float abad_max_out = 45;
+
 // If +1: servo rotates CCW on input increase; If -1: Servo rotates CW on input increase
 // TODO Add sigma values into jointcalibration.
 constexpr int sigmas2 = 1; 
@@ -36,11 +51,23 @@ constexpr int sigmas3 = 1;
 
 constexpr int NUM_LEGS          = 4;
 
+// Ab/ad servo directions, per leg: the hip servos face each other front to back and
+// are mirrored left to right. From CAD, not tested. Flip a leg's sign if +y moves it inward.
+constexpr int sigmas1[NUM_LEGS] = {
+  -1,  // FL
+   1,  // FR
+   1,  // RL
+  -1   // RR
+};
+
 // Leg definitions
 constexpr int LEG_FL                = 0; // PCA9685 PINS: 0, 1
 constexpr int LEG_FR                = 1; // PCA9685 PINS: 2, 3
 constexpr int LEG_RL                = 2; // PCA9685 PINS: 4, 5
 constexpr int LEG_RR                = 3; // PCA9685 PINS: 6, 7
+
+// Ab/ad servos: one per leg, on PCA9685 PINS 8 (FL), 9 (FR), 10 (RL), 11 (RR)
+constexpr int ABAD_FIRST_CHANNEL    = 8;
 
 constexpr float legPhaseOffset[NUM_LEGS] = {
   0.0f,  // FL

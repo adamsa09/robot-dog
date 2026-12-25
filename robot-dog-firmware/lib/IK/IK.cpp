@@ -55,3 +55,31 @@ bool IKParallelogram(float x, float z, float servo2_x, float servo2_z, float* th
   *theta3 = t3;
   return true;
 }
+
+
+// Ab/ad: the whole leg swings sideways about the carbon fiber rod.
+// Solve that swing first, then hand the leg's own (x, z) to IKParallelogram.
+constexpr float ABAD_AT_0 = 135.0f;   // servo reading with the leg straight down
+
+bool IKParallelogram3D(float x, float y, float z, float servo2_x, float servo2_z, float* theta1, float* theta2, float* theta3, int leg, const LegCalibration& cal) {
+  // Foot relative to the ab/ad axis, seen from the front
+  float delta_y = y - s1_y;
+  float delta_z = z - s1_z;
+
+  // The foot plane stays |s1_y| away from the axis, so the rest of the distance is leg height
+  float h_squared = delta_y*delta_y + delta_z*delta_z - s1_y*s1_y;
+  if (h_squared < 0.0f) return false;
+  float h = -sqrtf(h_squared);   // negative: leg hangs below the axis
+
+  // Swing angle, + = outward
+  float phi_abad = wrap180(degrees(atan2f(delta_z, delta_y) - atan2f(h, -s1_y)));
+  if (phi_abad < -abad_max_in || phi_abad > abad_max_out) return false;
+
+  float t1 = ABAD_AT_0 + sigmas1[leg] * phi_abad * (T_leg / T_servo);
+  if (t1 < 0.0f || t1 > 270.0f) return false;
+
+  if (!IKParallelogram(x, h + s1_z, servo2_x, servo2_z, theta2, theta3, cal)) return false;
+
+  *theta1 = t1;
+  return true;
+}
