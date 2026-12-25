@@ -12,7 +12,6 @@
 
 /* TODO
 - Make deadzone for sticks, not set their zeroes. More accurate.
-- Adapt joint channel identification for when 3 DOF is implemented
 */
 
 // ----- CONSTANTS -----
@@ -29,10 +28,12 @@ const unsigned long homeReadDelay = 5000;
 bool pendingHome;
 bool pendingStand;
 
+const float HOME_THETA1 = 135;  // leg straight down
 const float HOME_THETA2 = 122;
 const float HOME_THETA3 = 140;
 
 const float STAND_X = 115;
+const float STAND_Y = 0;  // sideways, + = away from the body
 const float STAND_Z = -135;
 
 float speedFactor = 1.0f;
@@ -70,6 +71,7 @@ void homeAllLegs() {
     int hipChannel = i * 2;
     int kneeChannel = i * 2 + 1;
 
+    writeServo(ABAD_FIRST_CHANNEL + i, HOME_THETA1);
     writeServo(hipChannel, HOME_THETA2);
     writeServo(kneeChannel, HOME_THETA3);
   }
@@ -78,12 +80,13 @@ void homeAllLegs() {
 
 void standAllLegs() {
   for (int i = 0; i < NUM_LEGS; i++) {
-    float theta2, theta3;
-    IKParallelogram(STAND_X, STAND_Z, s3_x, s3_z, &theta2, &theta3, legCalibrations[i]);
+    float theta1, theta2, theta3;
+    if (!IKParallelogram3D(STAND_X, STAND_Y, STAND_Z, s3_x, s3_z, &theta1, &theta2, &theta3, i, legCalibrations[i])) continue;
 
     int hipChannel = i * 2;
     int kneeChannel = i * 2 + 1;
 
+    writeServo(ABAD_FIRST_CHANNEL + i, theta1);
     writeServo(hipChannel, theta2);
     writeServo(kneeChannel, theta3);
   }
@@ -160,12 +163,13 @@ void loop() {
 
       Coord foot = getFootPositionForPhase(i, legPhase, footKeyPoints);
 
-      float theta2, theta3;
-      IKParallelogram(foot.x, foot.z, s3_x, s3_z, &theta2, &theta3, legCalibrations[i]);
+      float theta1, theta2, theta3;
+      if (!IKParallelogram3D(foot.x, STAND_Y, foot.z, s3_x, s3_z, &theta1, &theta2, &theta3, i, legCalibrations[i])) continue;
 
       int hipChannel = i * 2;
       int kneeChannel = i * 2 + 1;
 
+      writeServo(ABAD_FIRST_CHANNEL + i, theta1);
       writeServo(hipChannel, theta2);
       writeServo(kneeChannel, theta3);
     }
