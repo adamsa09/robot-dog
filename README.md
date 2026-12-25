@@ -8,7 +8,7 @@ A 3D-printed quadruped with 12 servos, 3 per leg, by Adam Sarhan and Lucas Dauth
 
 - The first leg is mounted on the body and calibrated.
 - PCB is fabricated & functional
-- Firmware drives the hip and knee of each leg. Next: Add the abductor/adductor joint to the IK and calibrating the other three legs. Once that is complete, full assembly can begin.
+- Firmware drives all three joints of a leg, including the sideways abductor/adductor joint. Next: calibrating the other three legs. Once that is complete, full assembly can begin.
 
 ## Mechanical design
 
@@ -38,7 +38,7 @@ The firmware is a PlatformIO project in `robot-dog-firmware/`. Each environment 
 | Environment | What it does |
 |---|---|
 | `16ch-servo` | Moves any of the 16 channels to an angle you type over serial (`<channel>,<angle>`), for testing servos. |
-| `ik` | Moves the front right foot to an `x,z` point you type over serial, for calibration. |
+| `ik` | Moves the front left foot to an `x,z` or `x,y,z` point you type over serial, for calibration. |
 | `directdrive` | Walking gait for the v1 leg. |
 | `parallelogram` | Walking gait for the v2 leg. |
 
@@ -60,6 +60,8 @@ The gait builds pair with one PS5 controller by its Bluetooth MAC address, so pu
 
 [`report-leg-v2.pdf`](report-leg-v2.pdf) has the IK and gait math for the v2 leg. Its source is `report-leg-v2.typ`.
 
+[`report-leg-v2-3d.pdf`](report-leg-v2-3d.pdf) adds the sideways axis to the v2 leg's IK. Its source is `report-leg-v2-3d.typ`.
+
 [`report-leg-v1.pdf`](report-leg-v1.pdf) has the IK and gait math for the v1 leg. Its source is `report-leg-v1.typ`.
 
 ## Layout
@@ -70,4 +72,5 @@ pcb/                  KiCad project and STEP export
 assets/               renders and diagrams
 report-leg-v1.pdf     IK and gait math (v1 leg)
 report-leg-v2.pdf     IK and gait math (v2 leg)
+report-leg-v2-3d.pdf  3D IK math with the sideways axis (v2 leg)
 ```
