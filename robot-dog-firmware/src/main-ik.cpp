@@ -27,10 +27,12 @@ int physToApi(int physDeg) {
   return map(physDeg, 0, 270, 0, 180);
 }
 
-void ensureAttached(uint8_t ch) {
+// startApi: angle the servo goes to when it first gets a signal. Pass the first target,
+// not 0, or the servo snaps to 0 and can force the linkage.
+void ensureAttached(uint8_t ch, int startApi) {
   if (attached[ch]) return;
 
-  servos[ch]->attach(ch, 0, SERVO_US_MIN, SERVO_US_MAX);
+  servos[ch]->attach(ch, startApi, SERVO_US_MIN, SERVO_US_MAX);
   servos[ch]->setEasingType(EASE_CUBIC_IN_OUT);
   servos[ch]->setSpeed(EASE_SPEED_DPS);
   attached[ch] = true;
@@ -88,11 +90,11 @@ void handleSerial() {
             const uint8_t hipChannel = LEG_FL * 2;      // 0
             const uint8_t kneeChannel = LEG_FL * 2 + 1; // 1
 
-            ensureAttached(hipChannel);
-            ensureAttached(kneeChannel);
-
             int hipTargetApi = physToApi((int)hipServo);
             int kneeTargetApi = physToApi((int)kneeServo);
+
+            ensureAttached(hipChannel, hipTargetApi);
+            ensureAttached(kneeChannel, kneeTargetApi);
 
             servos[hipChannel]->setEaseTo(hipTargetApi);
             servos[kneeChannel]->setEaseTo(kneeTargetApi);
