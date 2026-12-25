@@ -1,7 +1,8 @@
 /*
 IK TEST FILE
 TESTS THE FRONT LEFT LEG ONLY
-ACCEPTS COORDINATES IN THE FORMAT "x,z" (WITHOUT QUOTES) OVER SERIAL
+ACCEPTS COORDINATES IN THE FORMAT "x,z" OR "x,y,z" (WITHOUT QUOTES) OVER SERIAL
+y IS SIDEWAYS, + = AWAY FROM THE BODY. "x,z" MEANS y = 0
 */
 
 
@@ -56,7 +57,7 @@ void setup() {
     while (true) {}
   }
 
-  Serial.println("Ready. Format: x,z");
+  Serial.println("Ready. Format: x,z or x,y,z");
 }
 
 void handleSerial() {
@@ -69,16 +70,22 @@ void handleSerial() {
       if (inputLine.length() > 0) {
         int commaIdx = inputLine.indexOf(',');
         if (commaIdx < 0 && inputLine != "home") {
-          Serial.println("Format: x,z");
+          Serial.println("Format: x,z or x,y,z");
         } else {
-          float theta2, theta3;
+          float theta1 = 135.0f, theta2 = NAN, theta3 = NAN;
           if (inputLine == "home") {
             IK(HOME_X, HOME_Z, &theta2, &theta3, legCalibrations[LEG_FL]);
           } else {
             float x = inputLine.substring(0, commaIdx).toFloat();
+            float y = 0.0f;
+            int commaIdx2 = inputLine.indexOf(',', commaIdx + 1);
+            if (commaIdx2 >= 0) {
+              y = inputLine.substring(commaIdx + 1, commaIdx2).toFloat();
+              commaIdx = commaIdx2;
+            }
             float z = inputLine.substring(commaIdx + 1).toFloat();
 
-            IKParallelogram(x, z, s3_x, s3_z, &theta2, &theta3, legCalibrations[LEG_FL]);
+            IKParallelogram3D(x, y, z, s3_x, s3_z, &theta1, &theta2, &theta3, LEG_FL, legCalibrations[LEG_FL]);
           }
 
           if (isnan(theta2) || isnan(theta3)) {
@@ -87,21 +94,27 @@ void handleSerial() {
             float hipServo = theta2;
             float kneeServo = theta3;
 
+            const uint8_t abadChannel = ABAD_FIRST_CHANNEL + LEG_FL; // 8
             const uint8_t hipChannel = LEG_FL * 2;      // 0
             const uint8_t kneeChannel = LEG_FL * 2 + 1; // 1
 
+            int abadTargetApi = physToApi((int)theta1);
             int hipTargetApi = physToApi((int)hipServo);
             int kneeTargetApi = physToApi((int)kneeServo);
 
+            ensureAttached(abadChannel, abadTargetApi);
             ensureAttached(hipChannel, hipTargetApi);
             ensureAttached(kneeChannel, kneeTargetApi);
 
+            servos[abadChannel]->setEaseTo(abadTargetApi);
             servos[hipChannel]->setEaseTo(hipTargetApi);
             servos[kneeChannel]->setEaseTo(kneeTargetApi);
 
             setEaseToForAllServosSynchronizeAndStartInterrupt();
 
-            Serial.print("Hip: ");
+            Serial.print("Ab/ad: ");
+            Serial.print(theta1);
+            Serial.print(" ----- Hip: ");
             Serial.print(hipServo);
             Serial.print(" ----- Knee: ");
             Serial.println(kneeServo);
@@ -111,7 +124,7 @@ void handleSerial() {
       inputLine = "";
     } else {
       inputLine += c;
-      if (inputLine.length() > 12) inputLine = "";
+      if (inputLine.length() > 32) inputLine = "";
     }
   }
 }
