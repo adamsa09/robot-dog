@@ -4,10 +4,16 @@
 
 A 3D-printed quadruped with 12 servos, 3 per leg, by Adam Sarhan and Lucas Dauth.
 
+## Demo
+
+[![One leg moving, driven by the finished PCB](assets/leg-demo.gif)](assets/leg-demo.mp4)
+
+*One v2 leg moving with a PS5 controller, driven through the finished PCB. Click the preview for the full video ([`assets/leg-demo.mp4`](assets/leg-demo.mp4)).*
+
 ## Status
 
 - The first leg is mounted on the body and calibrated.
-- PCB is fabricated & functional
+- PCB is fabricated, mounted and tested: the first leg runs on it (see the demo above).
 - Firmware drives the hip and knee of each leg. Next: Add the abductor/adductor joint to the IK and calibrating the other three legs. Once that is complete, full assembly can begin.
 
 ## Mechanical design
