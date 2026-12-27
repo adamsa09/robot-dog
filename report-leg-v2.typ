@@ -87,9 +87,9 @@ keyframes, with linear interpolation between them.
   align: (center, center, center, center, left),
   table.header([$P$], [*Phase* $phi$], [*$(x, z)$ mm*], [*$theta_2, theta_3$*], [*Description*]),
   [0], [0],    [(115, -135)], [132.3°, 102.6°], [Foot on the ground],
-  [1], [0.25], [(115, -90)],  [123.5°, 125.5°], [Lifted],
-  [2], [0.50], [(0, -90)],    [66.8°, 87.6°],   [Lifted, swung forward],
-  [3], [0.75], [(0, -135)],   [86.0°, 75.9°],   [Back on the ground],
+  [1], [0.125], [(115, -90)],  [123.5°, 125.5°], [Lifted],
+  [2], [0.375], [(0, -90)],    [66.8°, 87.6°],   [Lifted, swung forward],
+  [3], [0.50], [(0, -135)],   [86.0°, 75.9°],   [Back on the ground],
 )
 
 === Linear interpolation
