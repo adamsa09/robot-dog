@@ -1,0 +1,18 @@
+[workspace]
+authors = ["Adam Sarhan <adam_sar09@outlook.com>"]
+channels = ['https://prefix.dev/robostack-jazzy', 'https://prefix.dev/conda-forge']
+name = "ros2_ws"
+platforms = [ { name = "osx-latest", subdir = "osx-arm64", macos = "14" }]
+version = "0.1.0"
+
+[tasks]
+build = "colcon build --symlink-install"
+ik = "ros2 run robot_dog_control ik_node"
+
+[dependencies]
+ros-jazzy-ros-base = ">=0.11.0,<0.12"
+ros-jazzy-demo-nodes-py = ">=0.33.11,<0.34"
+colcon-common-extensions = ">=0.3.0,<0.4"
+
+[activation]
+scripts = ["install/setup.bash"]
