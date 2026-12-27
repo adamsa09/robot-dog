@@ -26,7 +26,7 @@ static float wrap180(float a) {
   return a;
 }
 
-bool IKParallelogram(float x, float z, float servo2_x, float servo2_z, float* theta2, float* theta3, const LegCalibration& cal) {
+bool IKParallelogram(float x, float z, float servo2_x, float servo2_z, float* theta2, float* theta3, int leg) {
   float delta_x = x - servo2_x;
   float delta_z = z - servo2_z;
 
@@ -46,8 +46,8 @@ bool IKParallelogram(float x, float z, float servo2_x, float servo2_z, float* th
   float d1 = wrap180(degrees(phi_1) - PHI1_AT_135);
   float d2 = wrap180(degrees(phi_8) - PHI8_AT_135);
 
-  float t2 = 135.0f + sigmas2 * d1;
-  float t3 = 135.0f + sigmas3 * d2;
+  float t2 = 135.0f + sigmas2[leg] * d1 + trims[leg][1];
+  float t3 = 135.0f + sigmas3[leg] * d2 + trims[leg][2];
 
   if (t2 < 0.0f || t2 > 270.0f || t3 < 0.0f || t3 > 270.0f) return false;
 
@@ -61,7 +61,7 @@ bool IKParallelogram(float x, float z, float servo2_x, float servo2_z, float* th
 // Solve that swing first, then hand the leg's own (x, z) to IKParallelogram.
 constexpr float ABAD_AT_0 = 135.0f;   // servo reading with the leg straight down
 
-bool IKParallelogram3D(float x, float y, float z, float servo2_x, float servo2_z, float* theta1, float* theta2, float* theta3, int leg, const LegCalibration& cal) {
+bool IKParallelogram3D(float x, float y, float z, float servo2_x, float servo2_z, float* theta1, float* theta2, float* theta3, int leg) {
   // Foot relative to the ab/ad axis, seen from the front
   float delta_y = y - s1_y;
   float delta_z = z - s1_z;
@@ -75,10 +75,10 @@ bool IKParallelogram3D(float x, float y, float z, float servo2_x, float servo2_z
   float phi_abad = wrap180(degrees(atan2f(delta_z, delta_y) - atan2f(h, -s1_y)));
   if (phi_abad < -abad_max_in || phi_abad > abad_max_out) return false;
 
-  float t1 = ABAD_AT_0 + sigmas1[leg] * phi_abad * (T_leg / T_servo);
+  float t1 = ABAD_AT_0 + sigmas1[leg] * phi_abad * (T_leg / T_servo) + trims[leg][0];
   if (t1 < 0.0f || t1 > 270.0f) return false;
 
-  if (!IKParallelogram(x, h + s1_z, servo2_x, servo2_z, theta2, theta3, cal)) return false;
+  if (!IKParallelogram(x, h + s1_z, servo2_x, servo2_z, theta2, theta3, leg)) return false;
 
   *theta1 = t1;
   return true;

@@ -27,8 +27,11 @@ ABAD_MAX_OUT = 45
 
 # Servo directions: +1 or -1
 SIGMAS1 = [-1, 1, 1, -1]  # ab/ad, per leg: FL, FR, RL, RR. From CAD, not tested.
-SIGMA2 = 1
-SIGMA3 = 1
+SIGMAS2 = [1, -1, 1, -1]  # hip, per leg: the right legs are mirrored
+SIGMAS3 = [1, -1, 1, -1]  # knee
+
+# Degrees to add per leg so that each joint stands where the IK thinks it stands: (ab/ad, hip, knee)
+TRIMS = [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
 
 
 def wrap180(a):
@@ -40,7 +43,7 @@ def wrap180(a):
     return a
 
 
-def ik_parallelogram(x, z):
+def ik_parallelogram(x, z, leg=0):
     """Return (theta2, theta3) in degrees, or None if the foot can't get there."""
     # Foot position measured from the servo shaft
     delta_x = x - S3_X
@@ -69,8 +72,8 @@ def ik_parallelogram(x, z):
     d1 = wrap180(math.degrees(phi_1) - 180)
     d2 = wrap180(math.degrees(phi_8))
 
-    theta2 = 135 + SIGMA2 * d1
-    theta3 = 135 + SIGMA3 * d2
+    theta2 = 135 + SIGMAS2[leg] * d1 + TRIMS[leg][1]
+    theta3 = 135 + SIGMAS3[leg] * d2 + TRIMS[leg][2]
 
     # The servos only turn 0 to 270 degrees
     if not (0 <= theta2 <= 270 and 0 <= theta3 <= 270):
@@ -99,12 +102,12 @@ def leg_ik(x, y, z, leg=0):
     if phi_abad < -ABAD_MAX_IN or phi_abad > ABAD_MAX_OUT:
         return None
 
-    theta1 = 135 + SIGMAS1[leg] * phi_abad * (T_LEG / T_SERVO)
+    theta1 = 135 + SIGMAS1[leg] * phi_abad * (T_LEG / T_SERVO) + TRIMS[leg][0]
     if not 0 <= theta1 <= 270:
         return None
 
     # With the swing undone, the leg is flat again
-    angles = ik_parallelogram(x, h + S1_Z)
+    angles = ik_parallelogram(x, h + S1_Z, leg)
     if angles is None:
         return None
 

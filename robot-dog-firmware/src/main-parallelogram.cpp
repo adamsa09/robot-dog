@@ -66,14 +66,13 @@ float stickToSpeed(int stickValue) {
 
 void homeAllLegs() {
   for (int i = 0; i < NUM_LEGS; i++) {
-    float theta2, theta3;
-
     int hipChannel = i * 2;
     int kneeChannel = i * 2 + 1;
 
-    writeServo(ABAD_FIRST_CHANNEL + i, HOME_THETA1);
-    writeServo(hipChannel, HOME_THETA2);
-    writeServo(kneeChannel, HOME_THETA3);
+    // The home angles are those of a left leg. A right leg turns the other way from 135.
+    writeServo(ABAD_FIRST_CHANNEL + i, HOME_THETA1 + trims[i][0]);
+    writeServo(hipChannel, 135 + sigmas2[i] * (HOME_THETA2 - 135) + trims[i][1]);
+    writeServo(kneeChannel, 135 + sigmas3[i] * (HOME_THETA3 - 135) + trims[i][2]);
   }
 }
 
@@ -81,7 +80,7 @@ void homeAllLegs() {
 void standAllLegs() {
   for (int i = 0; i < NUM_LEGS; i++) {
     float theta1, theta2, theta3;
-    if (!IKParallelogram3D(STAND_X, STAND_Y, STAND_Z, s3_x, s3_z, &theta1, &theta2, &theta3, i, legCalibrations[i])) continue;
+    if (!IKParallelogram3D(STAND_X, STAND_Y, STAND_Z, s3_x, s3_z, &theta1, &theta2, &theta3, i)) continue;
 
     int hipChannel = i * 2;
     int kneeChannel = i * 2 + 1;
@@ -164,7 +163,7 @@ void loop() {
       Coord foot = getFootPositionForPhase(i, legPhase, footKeyPoints);
 
       float theta1, theta2, theta3;
-      if (!IKParallelogram3D(foot.x, STAND_Y, foot.z, s3_x, s3_z, &theta1, &theta2, &theta3, i, legCalibrations[i])) continue;
+      if (!IKParallelogram3D(foot.x, STAND_Y, foot.z, s3_x, s3_z, &theta1, &theta2, &theta3, i)) continue;
 
       int hipChannel = i * 2;
       int kneeChannel = i * 2 + 1;

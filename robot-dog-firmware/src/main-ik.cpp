@@ -85,7 +85,7 @@ void handleSerial() {
             }
             float z = inputLine.substring(commaIdx + 1).toFloat();
 
-            IKParallelogram3D(x, y, z, s3_x, s3_z, &theta1, &theta2, &theta3, LEG_FL, legCalibrations[LEG_FL]);
+            IKParallelogram3D(x, y, z, s3_x, s3_z, &theta1, &theta2, &theta3, LEG_FL);
           }
 
           if (isnan(theta2) || isnan(theta3)) {

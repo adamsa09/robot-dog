@@ -43,13 +43,20 @@ constexpr float T_leg   = 40;  // pulley on the leg
 constexpr float abad_max_in  = 20;
 constexpr float abad_max_out = 45;
 
-// If +1: servo rotates CCW on input increase; If -1: Servo rotates CW on input increase
-// TODO Add sigma values into jointcalibration.
-constexpr int sigmas2 = 1; 
-constexpr int sigmas3 = 1;
-
-
 constexpr int NUM_LEGS          = 4;
+
+// Servo directions of hip and knee, per leg: FL, FR, RL, RR. The right legs are mirrored.
+// If +1: servo rotates CCW on input increase; If -1: Servo rotates CW on input increase
+constexpr int sigmas2[NUM_LEGS] = { 1, -1, 1, -1 };
+constexpr int sigmas3[NUM_LEGS] = { 1, -1, 1, -1 };
+
+// Degrees to add so that each joint stands where the IK thinks it stands. { ab/ad, hip, knee }
+constexpr float trims[NUM_LEGS][3] = {
+  {0, 0, 0},  // FL
+  {0, 0, 0},  // FR
+  {0, 0, 0},  // RL
+  {0, 0, 0},  // RR
+};
 
 // Ab/ad servo directions, per leg: the hip servos face each other front to back and
 // are mirrored left to right. From CAD, not tested. Flip a leg's sign if +y moves it inward.
