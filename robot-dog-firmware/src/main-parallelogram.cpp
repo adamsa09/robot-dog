@@ -109,10 +109,10 @@ void interpretController() {
 
 void setup() {
   for (int i = 0; i < NUM_LEGS; i++) {
-    footKeyPoints[i][0] = { 0.00f, 115.0f, -135.0f };  // on ground
-    footKeyPoints[i][1] = { 0.25f, 115.0f,  -90.0f };  // lifted
-    footKeyPoints[i][2] = { 0.50f,  0.0f,  -90.0f };  // lifted
-    footKeyPoints[i][3] = { 0.75f,  0.0f, -135.0f };  // on ground
+    footKeyPoints[i][0] = { 0.00f,   0.0f, -135.0f };  // foot lands, starts pushing
+    footKeyPoints[i][1] = { 0.30f,  57.5f, -135.0f };  // on ground, halfway
+    footKeyPoints[i][2] = { 0.60f, 115.0f, -135.0f };  // push ends, foot lifts off
+    footKeyPoints[i][3] = { 0.80f,  57.5f,  -90.0f };  // lifted, swinging back to the start
   }
 
   Serial.begin(115200);
